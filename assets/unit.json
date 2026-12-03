@@ -62912,5 +62912,184 @@
         ]
       }
     ]
+  },
+  {
+    "id": 477,
+    "unitName": "【魔導を宿す者】ラーワル",
+    "unitShortName": "ラーワル",
+    "rarity": "L",
+    "class": "ウォーロック",
+    "element": "光",
+    "species": "ビジター",
+    "hp": 2687,
+    "attack": 988,
+    "defense": 229,
+    "resist": 550,
+    "placement": "両",
+    "supplements": [
+      "死亡時復活(20秒後)"
+    ],
+    "exSkill1": {
+      "skillName": "魔導機関超過駆動",
+      "attackMul": 240,
+      "defenseMul": 300,
+      "resistMul": 300,
+      "duration": "永続",
+      "cooldown": 120
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "攻撃力+75",
+      "射程+15",
+      "スキル初回待ち時間-12"
+    ],
+    "weapon": {
+      "weaponName": "共鳴する魔導杖",
+      "attack": 25,
+      "defense": 15,
+      "resist": 15,
+      "range": 10
+    },
+    "features": [
+      {
+        "magicalDamageCut": 40,
+        "magicalDamageDebuff": 150,
+        "potentialBonus": {
+          "magicalDamageDebuff": 170
+        }
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "rangeAdd": 20
+      },
+      {
+        "require": [
+          "スキル"
+        ],
+        "supplements": [
+          "tkn2体配置/発動→射程内"
+        ]
+      }
+    ],
+    "hpMul": 200,
+    "blockAdd": 2,
+    "situations": [
+      {},
+      {
+        "skill": 1
+      }
+    ],
+    "buffs": [
+      {
+        "type": "magical-damage-debuff",
+        "target": "射程内",
+        "value": 150,
+        "potentialBonus": {
+          "value": 170
+        }
+      }
+    ]
+  },
+  {
+    "id": 4770001,
+    "parentId": 477,
+    "unitName": "ラーワル",
+    "unitShortName": "ラーワルトークン",
+    "rarity": "C",
+    "class": "ウォーロック",
+    "element": "光",
+    "species": "ビジター",
+    "cost": 0,
+    "hp": 2687,
+    "attack": 988,
+    "defense": 229,
+    "resist": 550,
+    "placement": "両",
+    "supplements": [
+      "死亡時復活(20秒後)"
+    ],
+    "exSkill1": {
+      "skillName": "魔導機関超過駆動",
+      "attackMul": 240,
+      "defenseMul": 300,
+      "resistMul": 300,
+      "duration": "永続",
+      "cooldown": 120
+    },
+    "features": [
+      {
+        "magicalDamageCut": 40,
+        "magicalDamageDebuff": 150,
+        "potentialBonus": {
+          "magicalDamageDebuff": 170
+        }
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "rangeAdd": 20
+      },
+      {
+        "featureName": "skill1-buff1",
+        "isConditionalSkillBuff": true,
+        "parentSkill": 1,
+        "annotations": [
+          "二重バフ"
+        ],
+        "attackMul": 240,
+        "defenseMul": 300,
+        "resistMul": 300
+      },
+      {
+        "featureName": "skill1-buff2",
+        "isConditionalSkillBuff": true,
+        "parentSkill": 1,
+        "annotations": [
+          "三重バフ"
+        ],
+        "deleteAnnotations": [
+          "二重バフ"
+        ],
+        "attackMul": 240,
+        "defenseMul": 300,
+        "resistMul": 300
+      }
+    ],
+    "hpMul": 200,
+    "blockAdd": 2,
+    "isUnhealable": true,
+    "situations": [
+      {},
+      {
+        "skill": 1
+      },
+      {
+        "skill": 1,
+        "features": [
+          "skill1-buff1"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "skill1-buff1",
+          "skill1-buff2"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "type": "magical-damage-debuff",
+        "target": "射程内",
+        "value": 150,
+        "potentialBonus": {
+          "value": 170
+        }
+      }
+    ]
   }
 ]
