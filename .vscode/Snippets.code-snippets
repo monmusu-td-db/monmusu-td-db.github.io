@@ -5,6 +5,7 @@
     "description": "ユニットテンプレート",
     "body": [
       "{",
+      "  \"WIP_STATS\": true,",
       "  \"id\": $1,",
       "  \"unitName\": \"$2\",",
       "  \"unitShortName\": \"$3\",",
@@ -54,14 +55,7 @@
     "scope": "json",
     "prefix": "situation",
     "description": "unit situation",
-    "body": [
-      "\"situations\": [",
-      "  {},",
-      "  {",
-      "    \"skill\": 1",
-      "  }",
-      "]",
-    ],
+    "body": ["\"situations\": [", "  {},", "  {", "    \"skill\": 1", "  }", "]"],
   },
   "unitSituation2": {
     "scope": "json",
