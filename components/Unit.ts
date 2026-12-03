@@ -1024,6 +1024,8 @@ export default class Unit implements TableRow<Keys> {
     statType: Data.MainStatType,
     classData: Class | undefined,
   ): number {
+    if (this.isToken) return 0;
+
     switch (statType) {
       case stat.hp:
       case stat.attack:
