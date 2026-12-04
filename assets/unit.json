@@ -62985,6 +62985,7 @@
     "buffs": [
       {
         "type": "magical-damage-debuff",
+        "skill": -1,
         "target": "射程内",
         "value": 150,
         "potentialBonus": {
@@ -63084,6 +63085,7 @@
     "buffs": [
       {
         "type": "magical-damage-debuff",
+        "skill": -1,
         "target": "射程内",
         "value": 150,
         "potentialBonus": {
