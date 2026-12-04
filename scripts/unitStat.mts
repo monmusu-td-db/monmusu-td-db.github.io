@@ -18,6 +18,12 @@ interface JsonUnit {
   attackMul?: number;
   defenseMul?: number;
   resistMul?: number;
+  potentialBonus?: {
+    hpMul?: number;
+    attackMul?: number;
+    defenseMul?: number;
+    resistMul?: number;
+  };
 }
 
 interface JsonClass {
@@ -35,17 +41,38 @@ const result = jsonUnits.map((unit) => {
 
   unit.WIP_STATS = undefined;
 
+  const classData = jsonClass.find((j) => j.className === unit.class);
+  if (!classData) throw new Error("Class not found.");
+  const weapon = classData.weapon;
+
+  if (weapon.hp) {
+    unit.hp -= weapon.hp;
+  }
+  if (weapon.attack) {
+    unit.attack -= weapon.attack;
+  }
+  if (weapon.defense) {
+    unit.defense -= weapon.defense;
+  }
+  if (weapon.resist) {
+    unit.resist -= weapon.resist;
+  }
+
   if (unit.hpMul != null) {
-    unit.hp = Math.round((unit.hp / unit.hpMul) * 100);
+    const mul = unit.potentialBonus?.hpMul ?? unit.hpMul;
+    unit.hp = Math.ceil((unit.hp / mul) * 100);
   }
   if (unit.attackMul != null) {
-    unit.attack = Math.round((unit.attack / unit.attackMul) * 100);
+    const mul = unit.potentialBonus?.attackMul ?? unit.attackMul;
+    unit.attack = Math.ceil((unit.attack / mul) * 100);
   }
   if (unit.defenseMul != null) {
-    unit.defense = Math.round((unit.defense / unit.defenseMul) * 100);
+    const mul = unit.potentialBonus?.defenseMul ?? unit.defenseMul;
+    unit.defense = Math.ceil((unit.defense / mul) * 100);
   }
   if (unit.resistMul != null) {
-    unit.resist = Math.round((unit.resist / unit.resistMul) * 100);
+    const mul = unit.potentialBonus?.resistMul ?? unit.resistMul;
+    unit.resist = Math.ceil((unit.resist / mul) * 100);
   }
 
   unit.potentials.forEach((p) => {
@@ -83,23 +110,6 @@ const result = jsonUnits.map((unit) => {
         break;
     }
   });
-
-  const classData = jsonClass.find((j) => j.className === unit.class);
-  if (!classData) throw new Error("Class not found.");
-  const weapon = classData.weapon;
-
-  if (weapon.hp) {
-    unit.hp -= weapon.hp;
-  }
-  if (weapon.attack) {
-    unit.attack -= weapon.attack;
-  }
-  if (weapon.defense) {
-    unit.defense -= weapon.defense;
-  }
-  if (weapon.resist) {
-    unit.resist -= weapon.resist;
-  }
 
   return unit;
 });
