@@ -62972,6 +62972,29 @@
         "supplements": [
           "tkn2体配置/発動→射程内"
         ]
+      },
+      {
+        "featureName": "skill1-buff1",
+        "isConditionalSkillBuff": true,
+        "annotations": [
+          "二重バフ"
+        ],
+        "attackMul": 240,
+        "defenseMul": 300,
+        "resistMul": 300
+      },
+      {
+        "featureName": "skill1-buff2",
+        "isConditionalSkillBuff": true,
+        "annotations": [
+          "三重バフ"
+        ],
+        "deleteAnnotations": [
+          "二重バフ"
+        ],
+        "attackMul": 240,
+        "defenseMul": 300,
+        "resistMul": 300
       }
     ],
     "hpMul": 200,
@@ -62980,6 +63003,19 @@
       {},
       {
         "skill": 1
+      },
+      {
+        "skill": 1,
+        "features": [
+          "skill1-buff1"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "skill1-buff1",
+          "skill1-buff2"
+        ]
       }
     ],
     "buffs": [
