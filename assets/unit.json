@@ -63091,5 +63091,147 @@
         }
       }
     ]
+  },
+  {
+    "id": 478,
+    "unitName": "【ムスタバッル娘】ナーチィ",
+    "unitShortName": "ナーチィ",
+    "rarity": "L",
+    "class": "モンク",
+    "element": "火",
+    "species": "ビジター",
+    "hp": 7014,
+    "attack": 949,
+    "defense": 331,
+    "resist": 142,
+    "exSkill1": {
+      "skillName": "ロリ・コンプレッション",
+      "attackMul": 400,
+      "rounds": 1,
+      "splash": true,
+      "range": 340,
+      "duration": 25,
+      "cooldown": 35
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "攻撃力+75",
+      "攻撃速度+15",
+      "スキル再使用時間-4秒"
+    ],
+    "formationBuffs": [
+      {
+        "targets": [
+          "火"
+        ],
+        "require": [
+          "武器"
+        ],
+        "attack": 108
+      }
+    ],
+    "weapon": {
+      "weaponName": "燃えたぎる地殻拳",
+      "hp": 300,
+      "attack": 50
+    },
+    "features": [
+      {
+        "require": [
+          "火マス"
+        ],
+        "isConditionalBuff": true,
+        "supplements": [
+          "隠密"
+        ]
+      },
+      {
+        "require": [
+          "スキル"
+        ],
+        "isConditionalSkillBuff": true,
+        "supplements": [
+          "縮小化状態付与→命中"
+        ]
+      },
+      {
+        "featureName": "enemy-hp-50%",
+        "isConditionalBuff": true,
+        "annotations": [
+          "敵HP50%以上"
+        ],
+        "damageFactor": 150
+      },
+      {
+        "featureName": "small",
+        "isConditionalBuff": true,
+        "annotations": [
+          "縮小化状態"
+        ],
+        "damageDebuff": 150,
+        "supplements": [
+          "敵射程-20%→付与敵",
+          "鈍足-20%→付与敵",
+          "与Dmg-20%→付与敵"
+        ]
+      }
+    ],
+    "attackMul": 120,
+    "potentialBonus": {
+      "attackMul": 124
+    },
+    "situations": [
+      {},
+      {
+        "skill": 1
+      },
+      {
+        "features": [
+          "enemy-hp-50%"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "enemy-hp-50%"
+        ]
+      },
+      {
+        "features": [
+          "small"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "small"
+        ]
+      },
+      {
+        "features": [
+          "enemy-hp-50%",
+          "small"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "enemy-hp-50%",
+          "small"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "type": "damage-debuff",
+        "skill": 1,
+        "require": [
+          "縮小化状態"
+        ],
+        "target": "付与対象",
+        "value": 150
+      }
+    ]
   }
 ]
