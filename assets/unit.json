@@ -63235,5 +63235,149 @@
         "value": 150
       }
     ]
+  },
+  {
+    "id": 479,
+    "unitName": "【水渦の射手】ユラナ・ゾッタ",
+    "unitShortName": "ユラナ・ゾッタ",
+    "rarity": "L",
+    "class": "アーチャー",
+    "element": "水",
+    "species": "ビジター",
+    "hp": 2732,
+    "attack": 659,
+    "defense": 328,
+    "resist": 193,
+    "supplements": [
+      "スタン付与10%→命中"
+    ],
+    "exSkill1": {
+      "skillName": "生命の脱皮",
+      "attackMul": 260,
+      "targetAdd": 2,
+      "rangeMul": 160,
+      "duration": 20,
+      "cooldown": 30
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "攻撃力+75",
+      "攻撃速度+15",
+      "CRI率/CRI率上限+30%"
+    ],
+    "weapon": {
+      "weaponName": "水宿す弓",
+      "attack": 30,
+      "range": 10,
+      "attackSpeed": 5
+    },
+    "features": [
+      {
+        "featureName": "common-weather-rain",
+        "isConditionalBuff": true,
+        "criChanceAdd": 30,
+        "criDamageAdd": 50
+      },
+      {
+        "featureName": "common-weather-rain",
+        "require": [
+          "武器"
+        ],
+        "fieldElements": [
+          "水"
+        ]
+      },
+      {
+        "featureName": "common-extra-field-damage",
+        "damageFactor": 50,
+        "rounds": 9
+      }
+    ],
+    "criChanceAdd": 20,
+    "criDamageAdd": 40,
+    "potentialBonus": {
+      "criDamageAdd": 60
+    },
+    "situations": [
+      {},
+      {
+        "skill": 1
+      },
+      {
+        "features": [
+          "common-extra-field-damage"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-extra-field-damage"
+        ]
+      },
+      {
+        "features": [
+          "common-weather-rain"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-weather-rain"
+        ]
+      },
+      {
+        "features": [
+          "common-weather-rain",
+          "common-extra-field-damage"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-weather-rain",
+          "common-extra-field-damage"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "type": "weather-change",
+        "skill": 1,
+        "target": "全体",
+        "duration": 20,
+        "weather": "雨",
+        "supplements": [
+          "発動時/配置時"
+        ]
+      },
+      {
+        "skill": -1,
+        "target": "全体",
+        "require": [
+          "天候：雨"
+        ],
+        "effects": [
+          {
+            "type": "critical-chance-add",
+            "value": 30
+          },
+          {
+            "type": "critical-damage-add",
+            "value": 50
+          }
+        ]
+      },
+      {
+        "type": "field-buff-add",
+        "skill": -1,
+        "require": [
+          "武器",
+          "天候：雨"
+        ],
+        "target": "全体",
+        "element": "水"
+      }
+    ]
   }
 ]
