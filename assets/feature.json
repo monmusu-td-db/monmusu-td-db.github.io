@@ -1113,6 +1113,17 @@
     ]
   },
   {
+    "featureName": "common-hp-100%-buff",
+    "isConditionalBuff": true,
+    "currentHp": 100,
+    "conditions": [
+      {
+        "key": "HP",
+        "value": 100
+      }
+    ]
+  },
+  {
     "featureName": "common-hp-99%",
     "currentHp": 99,
     "conditions": [

@@ -63415,5 +63415,109 @@
         "element": "水"
       }
     ]
+  },
+  {
+    "id": 480,
+    "unitName": "【蒼聖のシージャイアント娘】オルメア",
+    "unitShortName": "オルメア/Xmas",
+    "rarity": "L",
+    "class": "ニンジャ",
+    "element": "水",
+    "species": [
+      "デミ",
+      "海魔"
+    ],
+    "hp": 3223,
+    "attack": 556,
+    "defense": 430,
+    "resist": 274,
+    "exSkill1": {
+      "skillName": "星降る聖海",
+      "attackMul": 300,
+      "targetAdd": 2,
+      "rangeMul": 240,
+      "duration": 30,
+      "cooldown": 40,
+      "supplements": [
+        "凍結付与(稀)→命中",
+        "{attack-base*200}回復/攻撃→射程内"
+      ]
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "最大HP+600",
+      "攻撃力+75",
+      "最大HP+20%"
+    ],
+    "weapon": {
+      "weaponName": "ネプチューンスター",
+      "hp": 200,
+      "attack": 40,
+      "range": 8
+    },
+    "features": [
+      {
+        "hpAdd": {
+          "key": "attack-base",
+          "value": 100
+        }
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "supplements": [
+          "鈍足-30%→射程内"
+        ]
+      },
+      {
+        "featureName": "common-hp-100%-buff",
+        "isConditionalBuff": true,
+        "damageFactor": 180
+      },
+      {
+        "featureName": "hp-79%",
+        "currentHp": 79,
+        "conditions": [
+          {
+            "key": "HP",
+            "value": 79
+          }
+        ],
+        "damageFactor": 120
+      }
+    ],
+    "costAdd": 5,
+    "hpMul": 140,
+    "attackMul": 120,
+    "potentialBonus": {
+      "hpMul": 150,
+      "attackMul": 123
+    },
+    "situations": [
+      {
+        "features": [
+          "common-hp-100%-buff"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-hp-100%-buff"
+        ]
+      },
+      {
+        "features": [
+          "hp-79%"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "hp-79%"
+        ]
+      }
+    ]
   }
 ]
