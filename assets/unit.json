@@ -62914,6 +62914,96 @@
     ]
   },
   {
+    "id": 476,
+    "unitName": "【聖樹のラタトスク娘】スクラティ",
+    "unitShortName": "スクラティ/Xmas",
+    "rarity": "L",
+    "class": "ランサー",
+    "element": "風",
+    "species": "魔獣",
+    "hp": 4705,
+    "attack": 644,
+    "defense": 506,
+    "resist": 62,
+    "exSkill1": {
+      "skillName": "クリスマスメッセンジャー",
+      "attackMul": 240,
+      "splash": true,
+      "range": 320,
+      "duration": 30,
+      "cooldown": 35,
+      "damageType": "魔法",
+      "supplements": [
+        "移動可",
+        "コスト+16"
+      ]
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "攻撃力+75",
+      "攻撃速度+15",
+      "スキル初回待ち時間-6秒"
+    ],
+    "weapon": {
+      "weaponName": "ノエルスター・ロッド",
+      "hp": 300,
+      "attack": 30,
+      "defense": 20
+    },
+    "formationBuffs": [
+      {
+        "require": [
+          "武器"
+        ],
+        "targets": [
+          "魔獣"
+        ],
+        "attack": 110
+      }
+    ],
+    "features": [
+      {
+        "skill": 1,
+        "moveCostAdd": -99
+      }
+    ],
+    "isEventUnit": true,
+    "moveSpeedAdd": 100,
+    "moveCostAdd": -2,
+    "potentialBonus": {
+      "moveSpeedAdd": 130
+    },
+    "situations": [
+      {},
+      {
+        "skill": 1,
+        "features": [
+          "class-ranged-attack"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "skill": -1,
+        "require": [
+          "セイントギフト状態"
+        ],
+        "target": "付与対象",
+        "effects": [
+          {
+            "type": "critical-chance-add",
+            "value": 15
+          },
+          {
+            "type": "critical-damage-add",
+            "value": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 477,
     "unitName": "【魔導を宿す者】ラーワル",
     "unitShortName": "ラーワル",
