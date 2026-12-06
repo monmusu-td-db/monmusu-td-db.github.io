@@ -7417,7 +7417,7 @@
       "defenseMul": 180,
       "attackSpeedBuff": 80,
       "duration": 20,
-      "cooldown": 35,
+      "cooldown": 30,
       "supplements": [
         "引き付け"
       ]
@@ -7480,14 +7480,14 @@
       },
       {
         "featureName": "common-phase1",
-        "attackMul": 112
+        "attackMul": 120
       },
       {
         "featureName": "common-phase5",
-        "attackMul": 160,
+        "attackMul": 200,
         "potentialBonus": {
           "phase": 6,
-          "attackMul": 172
+          "attackMul": 220
         }
       }
     ],
@@ -14825,10 +14825,10 @@
     "species": "ビジター",
     "exSkill1": {
       "skillName": "究極撃滅破壊形態起動！",
-      "attackMul": 320,
-      "defenseMul": 320,
+      "attackMul": 400,
+      "defenseMul": 400,
       "attackMotionMul": 153,
-      "blockAdd": 2,
+      "blockAdd": 3,
       "splash": true,
       "rangeMul": 150,
       "duration": 45,
@@ -14905,7 +14905,6 @@
     ]
   },
   {
-    "TODO_DESC": "攻撃デバフの潜在覚醒ボーナスを調べる",
     "id": 107,
     "unitName": "【大悪魔召喚士】ラピス",
     "unitShortName": "ラピス",
@@ -14919,9 +14918,9 @@
     "resist": 596,
     "exSkill1": {
       "skillName": "デモニックフィールド",
-      "attackMul": 180,
-      "rangeMul": 180,
-      "duration": 20,
+      "attackMul": 190,
+      "rangeMul": 190,
+      "duration": 25,
       "cooldown": 50
     },
     "potentials": [
@@ -14958,7 +14957,7 @@
       {
         "skill": 1,
         "isBuffSkill": true,
-        "damageFactor": 130
+        "damageFactor": 150
       },
       {
         "featureName": "common-dot-no-annotation",
@@ -14975,6 +14974,7 @@
       }
     ],
     "targetAdd": 3,
+    "rangeAdd": 20,
     "damageType": "貫通",
     "situations": [
       {},
@@ -15012,7 +15012,7 @@
         "type": "damage-factor",
         "skill": 1,
         "target": "射程内",
-        "value": 130
+        "value": 150
       }
     ]
   },
@@ -19642,14 +19642,14 @@
     "block": 0,
     "moveType": "突進",
     "supplements": [
-      "鈍足-30%/4秒→命中"
+      "鈍足-45%/7秒→命中"
     ],
     "exSkill1": {
       "skillName": "白翼の狩猟者",
       "attackMul": 220,
       "defenseMul": 220,
       "duration": 30,
-      "cooldown": 30,
+      "cooldown": 28,
       "supplements": [
         "コスト+19/発動",
         "移動可"
@@ -19730,9 +19730,9 @@
       "skillName": "ブレイクショット",
       "attackMul": 300,
       "duration": 40,
-      "cooldown": 50,
+      "cooldown": 42,
       "supplements": [
-        "tkn+5/発動",
+        "tkn+6/発動",
         "隠密",
         "ATK-40%(3秒)→命中",
         "DEF-40%(3秒)→命中"
@@ -19784,7 +19784,7 @@
     "element": "闇",
     "cost": 5,
     "hp": 0,
-    "attack": 796,
+    "attack": 998,
     "defense": 0,
     "resist": 0,
     "block": null,
@@ -19867,7 +19867,7 @@
         "cooldownCut": 12
       }
     ],
-    "costAdd": 12,
+    "costAdd": 10,
     "hpMul": 200,
     "defenseMul": 150,
     "potentialBonus": {
