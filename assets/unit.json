@@ -43622,12 +43622,22 @@
       "物理防御力+90",
       "HPが毎秒3%回復"
     ],
+    "weapon": {
+      "weaponName": "迷宮の剛武装",
+      "defense": 80
+    },
     "features": [
       {
         "skill": 1,
         "isConditionalSkillBuff": true,
         "physicalDamageCut": 100,
         "magicalDamageCut": 100
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "blockAdd": 1
       },
       {
         "featureName": "defense-mul",
@@ -43760,11 +43770,21 @@
       "物理防御力+90",
       "HPが毎秒3%回復"
     ],
+    "weapon": {
+      "weaponName": "迷宮の剛武装",
+      "defense": 80
+    },
     "features": [
       {
         "annotations": [
           "ダンジョンでの能力値"
         ]
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "blockAdd": 1
       },
       {
         "skill": 1,
@@ -43795,6 +43815,13 @@
             "ATK-30%→ブロック敵"
           ]
         }
+      },
+      {
+        "featureName": "common-melee",
+        "require": [
+          "武器"
+        ],
+        "damageDebuff": 115
       }
     ],
     "isNotToken": true,
@@ -43899,6 +43926,12 @@
       "攻撃速度+15",
       "再出撃時間50%短縮"
     ],
+    "weapon": {
+      "weaponName": "アダマント・レイ",
+      "attack": 30,
+      "range": 10,
+      "attackSpeed": 5
+    },
     "formationBuffs": [
       {
         "targets": [
@@ -43914,6 +43947,12 @@
     "features": [
       {
         "damageDebuff": 130
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "cooldownCut": 7
       },
       {
         "featureName": "skill1-beat-20",
@@ -44206,6 +44245,11 @@
       "射程+15",
       "スキル再使用時間-4秒"
     ],
+    "weapon": {
+      "weaponName": "覚醒の封印銃",
+      "attack": 55,
+      "range": 10
+    },
     "features": [
       {
         "supplements": [
@@ -44216,6 +44260,12 @@
             "バリア7000付与/配置"
           ]
         }
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "criDamageAdd": 50
       },
       {
         "featureName": "skill1-attack",
