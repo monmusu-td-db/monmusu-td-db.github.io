@@ -385,5 +385,42 @@
         "attack": 26
       }
     ]
+  },
+  {
+    "name": "【見習い獣神】ミャグナ",
+    "rarity": "E",
+    "desc": "編成中、火属性の攻撃力+19%、スナイパーの攻撃力+16%、射程+22",
+    "subOnly": true,
+    "features": [
+      {
+        "targets": [
+          "火"
+        ],
+        "attack": 19
+      },
+      {
+        "targets": [
+          "スナイパー"
+        ],
+        "attack": 16,
+        "range": 22
+      }
+    ]
+  },
+  {
+    "name": "【見習い獣神】ピコミ",
+    "rarity": "E",
+    "desc": "編成中、エイリアンモンスター娘の攻撃力+12%、攻撃速度+30%、出撃コスト-4",
+    "subOnly": true,
+    "features": [
+      {
+        "targets": [
+          "エイリアン"
+        ],
+        "cost": -4,
+        "attack": 12,
+        "attackSpeed": 30
+      }
+    ]
   }
 ]
