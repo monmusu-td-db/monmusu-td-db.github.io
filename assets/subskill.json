@@ -3318,5 +3318,37 @@
         "magicalDamageCut": 30
       }
     ]
+  },
+  {
+    "name": "スプリントビルド",
+    "rarity": "L",
+    "group": "攻撃",
+    "desc": "配置後15秒間、与えるダメージ1.7倍　自身を配置するたび攻撃力+60%(最大180%)",
+    "attackMul": 180,
+    "damageFactor": 170
+  },
+  {
+    "name": "HP犠牲攻撃待機短縮",
+    "rarity": "E",
+    "group": "攻撃",
+    "desc": "攻撃後の待機時間を30%短縮\n代わりに最大HP-10%",
+    "hp": -10,
+    "delayCut": 30
+  },
+  {
+    "name": "魔法防御犠牲クリティカル率強化",
+    "rarity": "E",
+    "group": "攻撃",
+    "desc": "クリティカル率+28%、代わりに魔法防御-7%",
+    "criChanceAdd": 28,
+    "resist": -7
+  },
+  {
+    "name": "移動コスト犠牲物理防御強化",
+    "rarity": "E",
+    "group": "支援",
+    "desc": "物理防御力+25%、代わりに移動コスト+3",
+    "defense": 25,
+    "moveCostCut": -3
   }
 ]
