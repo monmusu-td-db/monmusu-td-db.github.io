@@ -8,6 +8,22 @@ body {
   margin-left: calc(100vw - 100%);
 }
 
+h6,
+.h6,
+h5,
+.h5,
+h4,
+.h4,
+h3,
+.h3,
+h2,
+.h2,
+h1,
+.h1 {
+  /* Chromium Windows日本語環境でのフォントの太さをFirefoxに合わせる */
+  font-weight: 400;
+}
+
 .md-content > h2:not(:first-child) {
   margin-top: 3rem;
 }
