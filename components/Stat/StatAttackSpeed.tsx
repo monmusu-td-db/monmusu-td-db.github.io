@@ -1,16 +1,15 @@
 import type { ReactNode } from "react";
 import * as Data from "../Data";
 import type { Setting } from "../States";
-import { StatTooltip } from "./StatTooltip";
-import type { StatHandler, StatStyles } from "./StatRoot";
 import { Tooltip as T } from "../UI/Tooltip";
+import type { StatHandler, StatStyles } from "./StatRoot";
+import { StatTooltip } from "./StatTooltip";
 
 const sign = T.sign;
 
 type Factors = Data.AttackSpeedFactors | undefined;
 export class StatAttackSpeed extends StatTooltip<number | undefined, Factors> {
-  override isEnabled: StatHandler<boolean> = (s) =>
-    this.getFactors(s) !== undefined;
+  override isEnabled: StatHandler<boolean> = (s) => this.getFactors(s) !== undefined;
 
   protected override getDefaultStyles(setting: Setting): StatStyles {
     const text = this.getText(setting);
@@ -37,11 +36,12 @@ export function AttackSpeedTooltip({
   const agilityBuff = f.attackSpeedAgilityBuff ?? 0;
   const abilityEnabled = f.attackSpeedAbility > 0;
   const potentialEnabled = f.attackSpeedPotential > 0;
+  const charmEnabled = f.attackSpeedCharm > 0;
   const weaponEnabled = f.attackSpeedWeapon > 0;
   const agilityEnabled = agilityBuff > 0;
   const beastEnabled = f.attackSpeedBeastFormationBuff > 100;
   const p =
-    abilityEnabled || potentialEnabled || weaponEnabled || agilityEnabled;
+    abilityEnabled || potentialEnabled || charmEnabled || weaponEnabled || agilityEnabled;
   const b = p && (!!f.attackMotionMul || attackSpeedBuff !== 100);
 
   const attackMotionEnabled = !!f.attackMotionMul;
@@ -54,43 +54,34 @@ export function AttackSpeedTooltip({
     <T.Equation>
       {(d) => (
         <>
-          <T.Result>
-            {d ? "攻撃動作速度" : f.attackSpeedResult + sign.FRAME}
-          </T.Result>
+          <T.Result>{d ? "攻撃動作速度" : f.attackSpeedResult + sign.FRAME}</T.Result>
           <T.Expression>
             <T.Brackets
-              enabled={
-                beastEnabled && (attackMotionEnabled || attackSpeedBuffEnabled)
-              }
+              enabled={beastEnabled && (attackMotionEnabled || attackSpeedBuffEnabled)}
             >
               <T.Brackets enabled={b}>
                 {d ? "基礎値" : f.attackSpeedBase + sign.FRAME}
                 <T.Minus enabled={abilityEnabled}>
-                  <T.Positive>
-                    {d ? "種族特性" : f.attackSpeedAbility + sign.FRAME}
-                  </T.Positive>
+                  <T.Positive>{d ? "種族特性" : f.attackSpeedAbility + sign.FRAME}</T.Positive>
                 </T.Minus>
                 <T.Minus enabled={potentialEnabled}>
                   <T.Positive>
                     {d ? "潜在覚醒" : f.attackSpeedPotential + sign.FRAME}
                   </T.Positive>
                 </T.Minus>
+                <T.Minus enabled={charmEnabled}>
+                  <T.Positive>{d ? "チャーム" : f.attackSpeedCharm + sign.FRAME}</T.Positive>
+                </T.Minus>
                 <T.Minus enabled={weaponEnabled}>
-                  <T.Positive>
-                    {d ? "専用武器" : f.attackSpeedWeapon + sign.FRAME}
-                  </T.Positive>
+                  <T.Positive>{d ? "専用武器" : f.attackSpeedWeapon + sign.FRAME}</T.Positive>
                 </T.Minus>
                 <T.Minus enabled={agilityEnabled}>
-                  <T.Positive>
-                    {d ? "基礎攻撃速度バフ" : agilityBuff + sign.FRAME}
-                  </T.Positive>
+                  <T.Positive>{d ? "基礎攻撃速度バフ" : agilityBuff + sign.FRAME}</T.Positive>
                 </T.Minus>
               </T.Brackets>
               <T.Divide enabled={beastEnabled}>
                 <T.Value isPositive={beastCol}>
-                  {d
-                    ? "獣神編成バフ倍率"
-                    : f.attackSpeedBeastFormationBuff + sign.PERCENT}
+                  {d ? "獣神編成バフ倍率" : f.attackSpeedBeastFormationBuff + sign.PERCENT}
                 </T.Value>
               </T.Divide>
             </T.Brackets>

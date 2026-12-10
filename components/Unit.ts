@@ -400,7 +400,8 @@ export default class Unit implements TableRow<Keys> {
           : undefined;
         const criticalChance = Data.defaultCriChance + (potential ?? src.criChanceAdd ?? 0);
         const formation = this.getFormationBuffFactor(s, stat.criticalChance);
-        return criticalChance + formation;
+        const charm = this.isToken ? 0 : s.charmCriChanceAdd;
+        return criticalChance + formation + charm;
       },
     });
 
@@ -467,6 +468,7 @@ export default class Unit implements TableRow<Keys> {
           (this.isPotentialApplied(s) ? src.potentialBonus?.attackSpeedAdd : undefined) ??
           src.attackSpeedAdd ??
           0;
+        const charm = this.isToken ? 0 : s.charmAttackSpeedMul;
         const beastFormationBuff = this.getBeastFormationBuffFactor(s, stat.attackSpeed);
 
         return Data.getAttackSpeedFactors({
@@ -474,6 +476,7 @@ export default class Unit implements TableRow<Keys> {
           ability,
           weapon: this.getWeaponBaseFactor(s, stat.attackSpeed),
           potential: this.getPotentialFactor(s, stat.attackSpeed),
+          charm,
           beastFormationBuff,
         });
       },
@@ -907,6 +910,7 @@ export default class Unit implements TableRow<Keys> {
       weaponBase: this.getWeaponBaseFactor(setting, statType),
       weaponUpgrade: this.getWeaponUpgradeFactor(setting, statType),
       weaponBaseBuff: this.getWeaponBaseBuff(setting, statType),
+      charmAdd: this.getCharmAddFactor(setting, statType),
       baseBuff: this.getBaseBuff(setting, statType),
       baseAdd: this.getBaseAdd(setting, statType),
       subskillMul: this.getSubskillMultiFactor(setting, statType),
@@ -926,7 +930,12 @@ export default class Unit implements TableRow<Keys> {
     const d = Percent.sum(factors.subskillMul, factors.weaponBaseBuff);
     const e = Percent.multiply(c, d);
     return (
-      e + factors.subskillAdd + factors.cc4Weapon + factors.weaponBase + factors.weaponUpgrade
+      e +
+      factors.subskillAdd +
+      factors.cc4Weapon +
+      factors.weaponBase +
+      factors.weaponUpgrade +
+      factors.charmAdd
     );
   }
 
@@ -1084,6 +1093,20 @@ export default class Unit implements TableRow<Keys> {
         return this.weapon?.attackMul;
       case stat.moveSpeed:
         return this.weapon?.moveSpeedMul;
+    }
+  }
+
+  private getCharmAddFactor(setting: Setting, statType: Data.MainStatType): number {
+    if (this.isToken) return 0;
+
+    switch (statType) {
+      case stat.hp:
+      case stat.attack:
+      case stat.defense:
+      case stat.resist:
+        return setting[Data.BaseStatType.charmKey[statType]];
+      default:
+        return 0;
     }
   }
 

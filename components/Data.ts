@@ -346,6 +346,12 @@ const baseStatFactor = {
   defense: "defenseFactor",
   resist: "resistFactor",
 } as const satisfies Record<BaseStatType, string>;
+const baseStatCharmKey = {
+  hp: "charmHp",
+  attack: "charmAttack",
+  defense: "charmDefense",
+  resist: "charmResist",
+} as const satisfies Record<BaseStatType, string>;
 export type BaseStatType = (typeof baseStatList)[number];
 export const BaseStatType = {
   list: baseStatList,
@@ -353,6 +359,7 @@ export const BaseStatType = {
   mulKey: baseStatMul,
   addKey: baseStatAdd,
   factorKey: baseStatFactor,
+  charmKey: baseStatCharmKey,
 
   isKey(key: string): key is BaseStatType {
     return baseStatList.findIndex((k) => k === key) !== -1;
@@ -1920,23 +1927,27 @@ export function getAttackSpeedFactors(agilityBuff: AttackSpeedAgility): AttackSp
   const ability = agilityBuff.base + agilityBuff.ability;
   const weapon = ability + agilityBuff.weapon;
   const potential = weapon + agilityBuff.potential;
-  const result = Percent.multiply(potential, agilityBuff.beastFormationBuff);
+  const charm = potential + agilityBuff.charm;
+  const result = Percent.multiply(charm, agilityBuff.beastFormationBuff);
 
   const attackSpeedBase = getAttackSpeed(agilityBuff.base);
   const subtotalAbility = getAttackSpeed(ability);
   const subtotalWeapon = getAttackSpeed(weapon);
   const subtotalPotential = getAttackSpeed(potential);
+  const subtotalCharm = getAttackSpeed(charm);
   const attackSpeedResult = getAttackSpeed(result);
 
   const attackSpeedAbility = attackSpeedBase - subtotalAbility;
   const attackSpeedWeapon = subtotalAbility - subtotalWeapon;
   const attackSpeedPotential = subtotalWeapon - subtotalPotential;
+  const attackSpeedCharm = subtotalPotential - subtotalCharm;
   return {
     attackSpeedAgility: agilityBuff,
     attackSpeedBase,
     attackSpeedAbility,
     attackSpeedWeapon,
     attackSpeedPotential,
+    attackSpeedCharm,
     attackSpeedBeastFormationBuff: agilityBuff.beastFormationBuff,
     attackSpeedResult,
   };
@@ -1946,8 +1957,8 @@ export function getAttackSpeedFactorsSituation(
   factors: AttackSpeedFactors,
   agilityBuff: number,
 ): AttackSpeedFactorsSituation {
-  const { base, ability, weapon, potential } = factors.attackSpeedAgility;
-  const agility = base + ability + weapon + potential + agilityBuff;
+  const { base, ability, weapon, potential, charm } = factors.attackSpeedAgility;
+  const agility = base + ability + weapon + potential + charm + agilityBuff;
   const agilityResult = Percent.multiply(
     agility,
     factors.attackSpeedAgility.beastFormationBuff,
@@ -2078,6 +2089,7 @@ export interface BarrackFactorsBase {
   readonly weaponBase: number;
   readonly weaponUpgrade: number;
   readonly weaponBaseBuff: number | undefined;
+  readonly charmAdd: number;
   readonly baseBuff: number | undefined;
   readonly baseAdd: number;
   readonly subskillMul: number;
@@ -2149,6 +2161,7 @@ export interface AttackSpeedAgility {
   readonly ability: number;
   readonly weapon: number;
   readonly potential: number;
+  readonly charm: number;
   readonly beastFormationBuff: number;
 }
 
@@ -2158,6 +2171,7 @@ export interface AttackSpeedFactors {
   readonly attackSpeedAbility: number;
   readonly attackSpeedWeapon: number;
   readonly attackSpeedPotential: number;
+  readonly attackSpeedCharm: number;
   readonly attackSpeedBeastFormationBuff: number;
   readonly attackSpeedResult: number;
 }

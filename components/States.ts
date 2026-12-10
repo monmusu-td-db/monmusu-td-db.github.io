@@ -125,6 +125,22 @@ class Valid {
   static isPenetrationAdd(value: unknown): boolean {
     return typeof value === "number" && value >= 0 && value <= 1000;
   }
+
+  static isCharmHpAdd(value: unknown): boolean {
+    return typeof value === "number" && value >= 0 && value <= 200;
+  }
+
+  static isCharmBaseAdd(value: unknown): boolean {
+    return typeof value === "number" && value >= 0 && value <= 100;
+  }
+
+  static isCharmAttackSpeedMul(value: unknown): boolean {
+    return typeof value === "number" && value >= 0 && value <= 10;
+  }
+
+  static isCharmCriChanceAdd(value: unknown): boolean {
+    return typeof value === "number" && value >= 0 && value <= 10;
+  }
 }
 
 // Types
@@ -606,6 +622,12 @@ export const Filter = {
 type SettingUnit = {
   readonly subskill1: number;
   readonly subskill2: number;
+  readonly charmHp: number;
+  readonly charmAttack: number;
+  readonly charmDefense: number;
+  readonly charmResist: number;
+  readonly charmCriChanceAdd: number;
+  readonly charmAttackSpeedMul: number;
   readonly hpMul: number;
   readonly attackMul: number;
   readonly defenseMul: number;
@@ -629,6 +651,12 @@ type SettingUnit = {
 const defaultSettingUnit = {
   subskill1: -1,
   subskill2: -1,
+  charmHp: 0,
+  charmAttack: 0,
+  charmDefense: 0,
+  charmResist: 0,
+  charmCriChanceAdd: 0,
+  charmAttackSpeedMul: 0,
   hpMul: 0,
   attackMul: 0,
   defenseMul: 0,
@@ -652,6 +680,12 @@ const defaultSettingUnit = {
 const settingUnitValidation: Record<keyof SettingUnit, ValidationFunc> = {
   subskill1: Valid.isNumber,
   subskill2: Valid.isNumber,
+  charmHp: Valid.isCharmHpAdd,
+  charmAttack: Valid.isCharmBaseAdd,
+  charmDefense: Valid.isCharmBaseAdd,
+  charmResist: Valid.isCharmBaseAdd,
+  charmCriChanceAdd: Valid.isCharmCriChanceAdd,
+  charmAttackSpeedMul: Valid.isCharmAttackSpeedMul,
   hpMul: Valid.isMul,
   attackMul: Valid.isMul,
   defenseMul: Valid.isMul,

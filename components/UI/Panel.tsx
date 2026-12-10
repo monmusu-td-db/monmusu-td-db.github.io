@@ -473,6 +473,43 @@ const TabUnitContent = memo(function TabUnitContent({
           />,
         ]}
       </PanelUI.CardButtonGroup>
+      <PanelUI.FormGroup label="チャーム">
+        <Col>
+          <Row>
+            {[stat.hp, stat.attack, stat.defense, stat.resist].map((v) => (
+              <PanelUI.FormNumber
+                key={v}
+                name={`charm-${v}`}
+                label={Data.BaseStatType.name[v]}
+                value={setting[Data.BaseStatType.charmKey[v]]}
+                onChange={(n) =>
+                  onChangeSetting({
+                    [Data.BaseStatType.charmKey[v]]: n,
+                  })
+                }
+                isValid={
+                  v === stat.hp ? Setting.Valid.isCharmHpAdd : Setting.Valid.isCharmBaseAdd
+                }
+                sign=""
+              />
+            ))}
+            <PanelUI.FormNumber
+              name={"charm-cri-chance-add"}
+              label={"CRI率"}
+              value={setting.charmCriChanceAdd}
+              onChange={(n) => onChangeSetting({ charmCriChanceAdd: n })}
+              isValid={Setting.Valid.isCharmCriChanceAdd}
+            />
+            <PanelUI.FormNumber
+              name={"charm-attack-speed-mul"}
+              label={"攻撃速度"}
+              value={setting.charmAttackSpeedMul}
+              onChange={(n) => onChangeSetting({ charmAttackSpeedMul: n })}
+              isValid={Setting.Valid.isCharmAttackSpeedMul}
+            />
+          </Row>
+        </Col>
+      </PanelUI.FormGroup>
       {isSituation && (
         <>
           <PanelUI.FormGroup label="乗算バフ">

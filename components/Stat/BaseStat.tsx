@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 import * as Data from "../Data";
 import { Setting } from "../States";
-import { StatTooltip } from "./StatTooltip";
-import type { StatHandler, StatProps } from "./StatRoot";
 import { Tooltip as T } from "../UI/Tooltip";
+import type { StatHandler, StatProps } from "./StatRoot";
+import { StatTooltip } from "./StatTooltip";
 
 const sign = T.sign;
 
@@ -14,8 +14,7 @@ export class BaseStat<
   TStat extends number | undefined = number | undefined,
   TFactors extends StatFactors = StatFactors,
 > extends StatTooltip<TStat, TFactors> {
-  override isEnabled: StatHandler<boolean> = (s) =>
-    this.getFactors(s) !== undefined;
+  override isEnabled: StatHandler<boolean> = (s) => this.getFactors(s) !== undefined;
 
   constructor(props: StatProps<TStat, TFactors>) {
     super(props);
@@ -33,9 +32,7 @@ export class BaseStat<
 
     const ssMulEnabled = f.subskillMul !== 100;
     const weaponBaseBuffAdd =
-      ssMulEnabled && !!f.weaponBaseBuff
-        ? Math.abs(f.weaponBaseBuff - 100)
-        : f.weaponBaseBuff;
+      ssMulEnabled && !!f.weaponBaseBuff ? Math.abs(f.weaponBaseBuff - 100) : f.weaponBaseBuff;
 
     const isFormationFactorAdd = Data.Beast.isFormationFactorAdd(this.statType);
 
@@ -48,8 +45,7 @@ export class BaseStat<
               <T.Expression>
                 <T.Brackets
                   enabled={
-                    (!!f.baseBuff || ssMulEnabled || !!f.weaponBaseBuff) &&
-                    !!f.potential
+                    (!!f.baseBuff || ssMulEnabled || !!f.weaponBaseBuff) && !!f.potential
                   }
                 >
                   {d ? "基礎値" : f.base}
@@ -70,9 +66,7 @@ export class BaseStat<
                   </T.Multiply>
                 )}
                 <T.Plus enabled={f.baseAdd > 0}>
-                  <T.Value isPositive={f.baseAdd >= 0}>
-                    {d ? "加算値" : f.baseAdd}
-                  </T.Value>
+                  <T.Value isPositive={f.baseAdd >= 0}>{d ? "加算値" : f.baseAdd}</T.Value>
                 </T.Plus>
                 <T.Minus enabled={f.baseAdd < 0}>
                   <T.Value isPositive={f.baseAdd >= 0}>
@@ -83,9 +77,7 @@ export class BaseStat<
                   <T.Brackets enabled={ssMulEnabled && !!f.weaponBaseBuff}>
                     {ssMulEnabled && (
                       <T.Info>
-                        {d
-                          ? "サブスキル乗算倍率"
-                          : f.subskillMul + sign.PERCENT}
+                        {d ? "サブスキル乗算倍率" : f.subskillMul + sign.PERCENT}
                       </T.Info>
                     )}
                     {ssMulEnabled &&
@@ -106,6 +98,9 @@ export class BaseStat<
                 </T.Plus>
                 <T.Plus enabled={!!f.weaponUpgrade}>
                   <T.Positive>{d ? "武器強化" : f.weaponUpgrade}</T.Positive>
+                </T.Plus>
+                <T.Plus enabled={!!f.charmAdd}>
+                  <T.Positive>{d ? "チャーム" : f.charmAdd}</T.Positive>
                 </T.Plus>
                 <T.Plus enabled={!!f.subskillAdd}>
                   <T.Info>{d ? "サブスキル加算値" : f.subskillAdd}</T.Info>
@@ -139,16 +134,12 @@ export class BaseStat<
                   </T.Multiply>
                   {isFormationFactorAdd ? (
                     <T.Plus enabled={f.beastFormationBuff !== 0}>
-                      <T.Info>
-                        {d ? "獣神編成バフ" : f.beastFormationBuff}
-                      </T.Info>
+                      <T.Info>{d ? "獣神編成バフ" : f.beastFormationBuff}</T.Info>
                     </T.Plus>
                   ) : (
                     <T.Multiply enabled={f.beastFormationBuff !== 100}>
                       <T.Info>
-                        {d
-                          ? "獣神編成バフ"
-                          : f.beastFormationBuff + sign.PERCENT}
+                        {d ? "獣神編成バフ" : f.beastFormationBuff + sign.PERCENT}
                       </T.Info>
                     </T.Multiply>
                   )}
@@ -156,15 +147,11 @@ export class BaseStat<
                     <T.Info>{d ? "獣神バフ" : f.beastPossAmount}</T.Info>
                   </T.Plus>
                   <T.Multiply enabled={f.beastPossLevel !== 100}>
-                    <T.Info>
-                      {d ? "獣神バフ" : f.beastPossLevel + sign.PERCENT}
-                    </T.Info>
+                    <T.Info>{d ? "獣神バフ" : f.beastPossLevel + sign.PERCENT}</T.Info>
                   </T.Multiply>
                 </T.Brackets>
                 <T.Multiply enabled={f.typeBonusBuff !== 100}>
-                  <T.Info>
-                    {d ? "タイプボーナス" : f.typeBonusBuff + sign.PERCENT}
-                  </T.Info>
+                  <T.Info>{d ? "タイプボーナス" : f.typeBonusBuff + sign.PERCENT}</T.Info>
                 </T.Multiply>
               </T.Expression>
             </>
