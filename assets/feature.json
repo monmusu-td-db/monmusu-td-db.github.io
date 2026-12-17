@@ -578,6 +578,15 @@
     ]
   },
   {
+    "featureName": "common-definite-blind",
+    "conditions": [
+      {
+        "key": "特",
+        "type": "blind"
+      }
+    ]
+  },
+  {
     "featureName": "common-definite-burn",
     "hasPotentials": [
       "火傷の敵へ与ダメ1.2倍"

@@ -63659,5 +63659,217 @@
         ]
       }
     ]
+  },
+  {
+    "id": 482,
+    "unitName": "【アスタロト娘】ミザリローゼ",
+    "unitShortName": "ミザリローゼ",
+    "rarity": "L",
+    "class": "ルーンブレイダー",
+    "element": "風",
+    "species": "悪魔",
+    "hp": 5784,
+    "attack": 1003,
+    "defense": 349,
+    "resist": 358,
+    "exSkill1": {
+      "skillName": "ブラッディ・ブーケ",
+      "attackMul": 420,
+      "rangeMul": 220,
+      "targetAdd": 4,
+      "duration": 30,
+      "cooldown": 40,
+      "supplements": [
+        "呪殺20%(ボス無効)→暗闇敵"
+      ]
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "攻撃力+75",
+      "射程+15",
+      "配置時自マス変化：風"
+    ],
+    "formationBuffs": [
+      {
+        "targets": [
+          "悪魔"
+        ],
+        "attack": 110,
+        "potentialBonus": {
+          "attack": 112
+        }
+      }
+    ],
+    "weapon": {
+      "weaponName": "ディアボリックソーン",
+      "attack": 20,
+      "defense": 10,
+      "range": 10,
+      "attackSpeed": 5
+    },
+    "features": [
+      {
+        "supplements": [
+          "風マス化/配置",
+          "暗闇付与(低)→命中",
+          "射程内敵死亡時",
+          "-> 暗闇付与(中)→全体",
+          "暗闇無効→全体"
+        ]
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "supplements": [
+          "回復1%/回避",
+          "-> (味方にも付与)"
+        ]
+      },
+      {
+        "featureName": "common-dot",
+        "target": "全体",
+        "staticDamage": {
+          "key": "attack",
+          "value": 100
+        },
+        "damageType": "魔法"
+      },
+      {
+        "featureName": "common-definite-blind",
+        "isConditionalBuff": true,
+        "damageFactor": 140,
+        "damageDebuff": 150,
+        "supplements": [
+          "鈍足-60%→暗闇敵"
+        ]
+      }
+    ],
+    "rangeAdd": 15,
+    "situations": [
+      {},
+      {
+        "skill": 1
+      },
+      {
+        "features": [
+          "common-definite-blind"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-definite-blind"
+        ]
+      },
+      {
+        "require": [
+          "no-panel-field-element"
+        ],
+        "features": [
+          "common-wind-field"
+        ]
+      },
+      {
+        "require": [
+          "no-panel-field-element"
+        ],
+        "skill": 1,
+        "features": [
+          "common-wind-field"
+        ]
+      },
+      {
+        "require": [
+          "no-panel-field-element"
+        ],
+        "features": [
+          "common-wind-field",
+          "common-definite-blind"
+        ]
+      },
+      {
+        "require": [
+          "no-panel-field-element"
+        ],
+        "skill": 1,
+        "features": [
+          "common-wind-field",
+          "common-definite-blind"
+        ]
+      },
+      {
+        "proper": true,
+        "features": [
+          "common-dot",
+          "common-definite-blind"
+        ]
+      },
+      {
+        "proper": true,
+        "skill": 1,
+        "features": [
+          "common-dot",
+          "common-definite-blind"
+        ]
+      },
+      {
+        "proper": true,
+        "require": [
+          "no-panel-field-element"
+        ],
+        "features": [
+          "common-wind-field",
+          "common-dot",
+          "common-definite-blind"
+        ]
+      },
+      {
+        "proper": true,
+        "require": [
+          "no-panel-field-element"
+        ],
+        "skill": 1,
+        "features": [
+          "common-wind-field",
+          "common-dot",
+          "common-definite-blind"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "type": "field-change",
+        "require": [
+          "潜在覚醒効果"
+        ],
+        "skill": -1,
+        "target": "自分",
+        "element": "風",
+        "supplements": [
+          "配置時"
+        ]
+      },
+      {
+        "skill": -1,
+        "target": "全体",
+        "effects": [
+          {
+            "type": "blind-invalid"
+          }
+        ]
+      },
+      {
+        "type": "damage-factor",
+        "skill": -1,
+        "require": [
+          "悪魔特性",
+          "暗闇特効"
+        ],
+        "target": "全体",
+        "value": 140
+      }
+    ]
   }
 ]
