@@ -63871,5 +63871,203 @@
         "value": 140
       }
     ]
+  },
+  {
+    "id": 483,
+    "unitName": "【カリアッハベーラ娘】ベラガラ",
+    "unitShortName": "ベラガラ",
+    "rarity": "L",
+    "class": "ウォーロック",
+    "element": "水",
+    "hp": 2617,
+    "attack": 1028,
+    "defense": 225,
+    "resist": 550,
+    "exSkill1": {
+      "skillName": "イーハ・シュニャフタ",
+      "attackMul": 180,
+      "rangeMul": 240,
+      "targetAdd": 2,
+      "duration": 30,
+      "cooldown": 38,
+      "supplements": [
+        "凍結付与(中)→命中"
+      ]
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "攻撃力+75",
+      "射程+15",
+      "スキル再使用時間-4秒"
+    ],
+    "weapon": {
+      "weaponName": "バタ・ガラ",
+      "attack": 25,
+      "resist": 30,
+      "range": 10
+    },
+    "features": [
+      {
+        "supplements": [
+          "吹雪(20秒)/配置",
+          "吹雪(20秒)/発動",
+          "凍結付与/吹雪開始→全体"
+        ]
+      },
+      {
+        "require": [
+          "水マス"
+        ],
+        "isConditionalBuff": true,
+        "supplements": [
+          "CT-1秒/2秒"
+        ],
+        "cooldownReductions": [
+          3
+        ]
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "supplements": [
+          "敵凍結確率増加"
+        ]
+      },
+      {
+        "featureName": "weather-blizzard",
+        "isConditionalBuff": true,
+        "annotations": [
+          "天候：吹雪"
+        ],
+        "magicalDamageDebuff": 200,
+        "potentialBonus": {
+          "magicalDamageDebuff": 220
+        }
+      },
+      {
+        "featureName": "common-definite-freeze",
+        "skill": 1,
+        "isConditionalBuff": true,
+        "damageDebuff": 250
+      }
+    ],
+    "situations": [
+      {},
+      {
+        "skill": 1,
+        "features": [
+          "common-1hit"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-1hit",
+          "common-definite-freeze"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-2hits"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-2hits",
+          "common-definite-freeze"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-3hits"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-3hits",
+          "common-definite-freeze"
+        ]
+      },
+      {
+        "features": [
+          "weather-blizzard"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-1hit",
+          "weather-blizzard"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-1hit",
+          "common-definite-freeze",
+          "weather-blizzard"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-2hits",
+          "weather-blizzard"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-2hits",
+          "common-definite-freeze",
+          "weather-blizzard"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-3hits",
+          "weather-blizzard"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-3hits",
+          "common-definite-freeze",
+          "weather-blizzard"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "type": "weather-change",
+        "skill": 1,
+        "target": "全体",
+        "duration": 20,
+        "weather": "吹雪",
+        "supplements": [
+          "発動時/配置時"
+        ]
+      },
+      {
+        "type": "magical-damage-debuff",
+        "skill": -1,
+        "require": [
+          "天候：吹雪"
+        ],
+        "target": "全体",
+        "value": 200,
+        "potentialBonus": {
+          "value": 220
+        }
+      }
+    ]
   }
 ]
