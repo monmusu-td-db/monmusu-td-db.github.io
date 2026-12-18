@@ -63661,6 +63661,180 @@
     ]
   },
   {
+    "TODO_STAT_INFERRED": true,
+    "id": 481,
+    "unitName": "【ブラウニー娘】クリネリア",
+    "unitShortName": "クリネリア",
+    "rarity": "E",
+    "class": "シャーマン",
+    "element": "地",
+    "species": "妖精",
+    "hp": 2984,
+    "attack": 0,
+    "defense": 297,
+    "resist": 510,
+    "supplements": [
+      "暗闇無効",
+      "隠密"
+    ],
+    "exSkill1": {
+      "skillName": "テキパキお掃除テクニック",
+      "attackSpeedBuff": 150,
+      "rangeMul": 180,
+      "duration": 25,
+      "cooldown": 37,
+      "supplements": [
+        "暗闇無効→射程内"
+      ]
+    },
+    "potentials": [
+      "出撃コスト-1",
+      "出撃コスト-1",
+      "最大HP+600",
+      "射程+15",
+      "スキル時自マス変化：地"
+    ],
+    "weapon": {
+      "weaponName": "特製クリネリア棒",
+      "hp": 300,
+      "defense": 25,
+      "range": 10
+    },
+    "features": [
+      {
+        "criChanceAdd": 7,
+        "potentialBonus": {
+          "criChanceAdd": 9
+        }
+      },
+      {
+        "require": [
+          "武器"
+        ],
+        "damageFactor": 105
+      },
+      {
+        "skill": 1,
+        "isConditionalSkillBuff": true,
+        "damageFactor": 120
+      }
+    ],
+    "isEventUnit": true,
+    "situations": [
+      {},
+      {
+        "skill": 1
+      },
+      {
+        "require": [
+          "no-panel-field-element"
+        ],
+        "features": [
+          "common-earth-field"
+        ]
+      },
+      {
+        "require": [
+          "no-panel-field-element"
+        ],
+        "skill": 1,
+        "features": [
+          "common-earth-field"
+        ]
+      }
+    ],
+    "buffs": [
+      {
+        "type": "field-change",
+        "require": [
+          "潜在覚醒効果"
+        ],
+        "skill": 1,
+        "target": "自分",
+        "element": "地",
+        "supplements": [
+          "発動時"
+        ]
+      },
+      {
+        "type": "blind-invalid",
+        "skill": 1,
+        "target": "射程内"
+      },
+      {
+        "type": "attack-speed-buff",
+        "skill": 1,
+        "target": "射程内",
+        "value": 120
+      },
+      {
+        "type": "critical-chance-add",
+        "skill": 0,
+        "target": "射程内",
+        "value": 7,
+        "potentialBonus": {
+          "value": 9
+        }
+      },
+      {
+        "type": "critical-chance-add",
+        "skill": 1,
+        "target": "射程内",
+        "value": 7,
+        "potentialBonus": {
+          "value": 9
+        }
+      },
+      {
+        "type": "damage-factor",
+        "skill": 0,
+        "require": [
+          "暗闇以外"
+        ],
+        "target": "射程内",
+        "value": 105
+      },
+      {
+        "type": "damage-factor",
+        "skill": 1,
+        "require": [
+          "暗闇以外"
+        ],
+        "target": "射程内",
+        "value": 105
+      },
+      {
+        "type": "damage-factor",
+        "skill": 0,
+        "require": [
+          "暗闇特効",
+          "武器"
+        ],
+        "target": "射程内",
+        "value": 114
+      },
+      {
+        "type": "damage-factor",
+        "skill": 1,
+        "require": [
+          "暗闇特効",
+          "武器"
+        ],
+        "target": "射程内",
+        "value": 114
+      },
+      {
+        "type": "damage-factor",
+        "skill": 1,
+        "require": [
+          "暗闇特効"
+        ],
+        "target": "射程内",
+        "value": 120
+      }
+    ]
+  },
+  {
     "id": 482,
     "unitName": "【アスタロト娘】ミザリローゼ",
     "unitShortName": "ミザリローゼ",
