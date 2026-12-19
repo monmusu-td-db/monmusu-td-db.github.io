@@ -2,18 +2,19 @@ import type { ReactNode } from "react";
 
 import * as Data from "../Data";
 import { Setting } from "../States";
-import { StatTooltip } from "./StatTooltip";
-import type { StatHandler, StatProps, StatStyles } from "./StatRoot";
 import { Tooltip as Tt } from "../UI/Tooltip";
+import type { StatHandler, StatProps, StatStyles } from "./StatRoot";
+import { StatTooltip } from "./StatTooltip";
 
 type Factors = Data.DpsFactors | undefined;
 
 const sign = Tt.sign;
 const AMOUNT = "合計";
 
-export class StatDps<
-  T extends number | undefined = number | undefined,
-> extends StatTooltip<T, Factors> {
+export class StatDps<T extends number | undefined = number | undefined> extends StatTooltip<
+  T,
+  Factors
+> {
   override readonly isEnabled: StatHandler<boolean>;
 
   constructor(props: StatProps<T, Factors>) {
@@ -77,20 +78,13 @@ export class StatDps<
     const isHeal = Data.DamageType.isHeal(f.damageType);
     const damageOrHeal = isHeal ? "回復量" : "ダメージ";
 
-    const typeDamageCutResult = Data.Percent.multiply(
-      f.damageCut,
-      f.typeDamageCut,
-    );
+    const typeDamageCutResult = Data.Percent.multiply(f.damageCut, f.typeDamageCut);
 
-    const typeDamageDebuffResult = Data.Percent.multiply(
-      f.damageDebuff,
-      f.typeDamageDebuff,
-    );
+    const typeDamageDebuffResult = Data.Percent.multiply(f.damageDebuff, f.typeDamageDebuff);
 
     const isDefresValid = f.defres > 0;
     const isTypeDamageValid = f.penetration < 100;
-    const isTrueDamageValid =
-      f.penetration > 0 && (isDefresValid || f.typeDamageCut > 0);
+    const isTrueDamageValid = f.penetration > 0 && (isDefresValid || f.typeDamageCut > 0);
     const isAmountEnabled =
       (isTypeDamageValid && isTrueDamageValid) || f.round !== 1 || f.hits > 1;
 
@@ -141,8 +135,7 @@ export class StatDps<
                   <Tt.Expression>
                     <Tt.Brackets
                       enabled={
-                        (typeDamageCutResult !== 100 ||
-                          typeDamageDebuffResult !== 100) &&
+                        (typeDamageCutResult !== 100 || typeDamageDebuffResult !== 100) &&
                         !detail.isMinDamage &&
                         isDefresValid
                       }
@@ -160,17 +153,24 @@ export class StatDps<
                           {getAttackCriDamage(d)}
                           <Tt.Minus enabled={isDefresValid}>
                             {f.isMinDefres ? (
-                              <Tt.Positive>
-                                {d ? "下限防御力" : f.minDefres}
-                              </Tt.Positive>
+                              <Tt.Positive>{d ? "下限防御力" : f.minDefres}</Tt.Positive>
                             ) : (
                               <Tt.Brackets enabled={!!f.defresDebuff}>
                                 {d ? "防御力" : f.baseDefres}
-                                <Tt.Minus enabled={!!f.defresDebuff}>
+                                <Tt.Minus
+                                  enabled={f.defresDebuff != null && f.defresDebuff > 0}
+                                >
                                   <Tt.Positive>
                                     {d ? "防御デバフ" : f.defresDebuff}
                                   </Tt.Positive>
                                 </Tt.Minus>
+                                <Tt.Plus
+                                  enabled={f.defresDebuff != null && f.defresDebuff < 0}
+                                >
+                                  <Tt.Negative>
+                                    {d ? "状態異常効果" : Math.abs(f.defresDebuff as number)}
+                                  </Tt.Negative>
+                                </Tt.Plus>
                               </Tt.Brackets>
                             )}
                           </Tt.Minus>
@@ -202,9 +202,7 @@ export class StatDps<
             <Tt.Equation>
               {(d) => (
                 <>
-                  <Tt.Result>
-                    {d ? AMOUNT + damage : detail.damageAmount}
-                  </Tt.Result>
+                  <Tt.Result>{d ? AMOUNT + damage : detail.damageAmount}</Tt.Result>
                   <Tt.Expression>
                     {!isTypeDamageValid || !isTrueDamageValid ? (
                       <>
@@ -218,25 +216,17 @@ export class StatDps<
                       </>
                     ) : (
                       <Tt.Brackets
-                        enabled={
-                          f.damageDebuff !== 100 || f.round > 1 || f.hits > 1
-                        }
+                        enabled={f.damageDebuff !== 100 || f.round > 1 || f.hits > 1}
                       >
                         {d ? damage : detail.damage}
                         <Tt.Multiply>
-                          {d
-                            ? "非貫通率"
-                            : Math.round(f.nonPenetration) + sign.PERCENT}
+                          {d ? "非貫通率" : Math.round(f.nonPenetration) + sign.PERCENT}
                         </Tt.Multiply>
                         <Tt.Plus>
-                          <Tt.Positive>
-                            {d ? trueDamage : detail.trueDamage}
-                          </Tt.Positive>
+                          <Tt.Positive>{d ? trueDamage : detail.trueDamage}</Tt.Positive>
                           <Tt.Multiply>
                             <Tt.Positive>
-                              {d
-                                ? "貫通率"
-                                : Math.round(f.penetration) + sign.PERCENT}
+                              {d ? "貫通率" : Math.round(f.penetration) + sign.PERCENT}
                             </Tt.Positive>
                           </Tt.Multiply>
                         </Tt.Plus>
@@ -248,9 +238,7 @@ export class StatDps<
                       </Tt.Value>
                     </Tt.Multiply>
                     <Tt.Multiply enabled={f.hits > 1}>
-                      <Tt.Positive>
-                        {d ? "命中数" : f.hits.toFixed(0) + "hits"}
-                      </Tt.Positive>
+                      <Tt.Positive>{d ? "命中数" : f.hits.toFixed(0) + "hits"}</Tt.Positive>
                     </Tt.Multiply>
                   </Tt.Expression>
                 </>
@@ -279,9 +267,7 @@ export class StatDps<
                           : damageOrHeal
                         : f.normal.damageAmount}
                       <Tt.Multiply enabled={isBothShowed}>
-                        {d
-                          ? "非CRI率"
-                          : Math.round(f.nonCriticalChance) + sign.PERCENT}
+                        {d ? "非CRI率" : Math.round(f.nonCriticalChance) + sign.PERCENT}
                       </Tt.Multiply>
                     </>
                   )}
@@ -290,24 +276,18 @@ export class StatDps<
                     <>
                       <Tt.Positive>
                         {d
-                          ? (isAmountEnabled ? AMOUNT : "") +
-                            "CRI" +
-                            damageOrHeal
+                          ? (isAmountEnabled ? AMOUNT : "") + "CRI" + damageOrHeal
                           : f.critical.damageAmount}
                       </Tt.Positive>
                       <Tt.Multiply enabled={isBothShowed}>
                         <Tt.Positive>
-                          {d
-                            ? "CRI率"
-                            : Math.round(f.criticalChance) + sign.PERCENT}
+                          {d ? "CRI率" : Math.round(f.criticalChance) + sign.PERCENT}
                         </Tt.Positive>
                       </Tt.Multiply>
                     </>
                   )}
                 </Tt.Brackets>
-                <Tt.Multiply>
-                  {d ? "攻撃間隔" : frequency + sign.PERCENT}
-                </Tt.Multiply>
+                <Tt.Multiply>{d ? "攻撃間隔" : frequency + sign.PERCENT}</Tt.Multiply>
               </Tt.Expression>
             </>
           )}

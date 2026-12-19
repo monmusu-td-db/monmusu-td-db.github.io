@@ -557,7 +557,10 @@
         "key": "特",
         "type": "petrify"
       }
-    ]
+    ],
+    "defenseDebuff": {
+      "valueAdd": -300
+    }
   },
   {
     "featureName": "common-definite-freeze",
@@ -566,7 +569,10 @@
         "key": "特",
         "type": "freeze"
       }
-    ]
+    ],
+    "resistDebuff": {
+      "valueAdd": -300
+    }
   },
   {
     "featureName": "common-definite-burn",

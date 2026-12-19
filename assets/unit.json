@@ -31003,17 +31003,21 @@
         ]
       },
       {
-        "featureName": "common-definite",
+        "featureName": "common-definite-poison",
         "isConditionalBuff": true,
-        "conditions": [
-          {
-            "key": "特",
-            "type": "poison"
-          },
-          {
-            "key": "特",
-            "type": "petrify"
-          }
+        "annotations": [
+          "毒特効"
+        ],
+        "damageFactor": 160,
+        "potentialBonus": {
+          "damageFactor": 170
+        }
+      },
+      {
+        "featureName": "common-definite-petrify",
+        "isConditionalBuff": true,
+        "annotations": [
+          "石化特効"
         ],
         "damageFactor": 160,
         "potentialBonus": {
@@ -31027,11 +31031,10 @@
       },
       {
         "featureName": "common-definite-double",
-        "isConditionalBuff": true,
-        "damageFactor": 160,
-        "potentialBonus": {
-          "damageFactor": 170
-        }
+        "deleteAnnotations": [
+          "毒特効",
+          "石化特効"
+        ]
       }
     ],
     "rangeAdd": 25,
@@ -31042,18 +31045,35 @@
       },
       {
         "features": [
-          "common-definite"
+          "common-definite",
+          "common-definite-poison"
         ]
       },
       {
         "skill": 1,
         "features": [
-          "common-definite"
+          "common-definite",
+          "common-definite-poison"
         ]
       },
       {
         "features": [
           "common-definite",
+          "common-definite-petrify"
+        ]
+      },
+      {
+        "skill": 1,
+        "features": [
+          "common-definite",
+          "common-definite-petrify"
+        ]
+      },
+      {
+        "features": [
+          "common-definite",
+          "common-definite-poison",
+          "common-definite-petrify",
           "common-definite-double"
         ]
       },
@@ -31061,6 +31081,8 @@
         "skill": 1,
         "features": [
           "common-definite",
+          "common-definite-poison",
+          "common-definite-petrify",
           "common-definite-double"
         ]
       }
